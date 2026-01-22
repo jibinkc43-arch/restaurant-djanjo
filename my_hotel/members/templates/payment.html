@@ -1,0 +1,242 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment - Taste.it</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons + CSS -->
+    <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+    <style>
+        /* Hero Section */
+        .hero-wrap {
+            background-image: url({% static 'assets/images/bg_1.jpg' %});
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.6);
+            z-index:1;
+        }
+        .hero-title {
+            position:relative;
+            z-index:2;
+            color:#fff;
+            font-size:52px;
+            font-family:'Dancing Script', cursive;
+        }
+
+        .payment-container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        }
+
+        .product-img img {
+            width: 100%;
+            max-height: 230px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .payment-method {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+        }
+
+        .payment-method label {
+            font-weight: 600;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(45deg, #43a047, #66bb6a);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .btn-confirm:hover {
+            background: linear-gradient(45deg, #2e7d32, #57a05b);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'user_home' %}">Taste.<span>it</span></a>
+
+        <a href="{% url 'cart' %}" class="btn btn-menu ml-auto d-none d-lg-block"
+           style="background:linear-gradient(45deg,#ff5722,#ff8a50);color:white;border-radius:30px;padding:8px 20px;font-weight:600;">
+            ← Back to Cart
+        </a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-wrap">
+    <div class="hero-overlay"></div>
+    <h1 class="hero-title">Payment</h1>
+</section>
+
+<!-- PAYMENT DETAILS -->
+<div class="payment-container">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Send product details to backend -->
+        <input type="hidden" name="name" value="{{ name }}">
+        <input type="hidden" name="price" value="{{ price }}">
+        <input type="hidden" name="quantity" value="{{ quantity }}">
+        <input type="hidden" name="total" value="{{ total }}">
+        <input type="hidden" name="image" value="{{ image }}">
+
+        <div class="row">
+            <!-- Image -->
+            <div class="col-md-5 product-img">
+                <img src="{{ image }}" alt="{{ name }}">
+            </div>
+
+            <!-- Details -->
+            <div class="col-md-7">
+                <h2 class="mb-3">{{ name }}</h2>
+                <p><strong>Price:</strong> ₹{{ price }}</p>
+                <p><strong>Quantity:</strong> {{ quantity }}</p>
+                <hr>
+                <h3 class="text-success">Total Amount: ₹{{ total }}</h3>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <!-- Payment Method -->
+        <h4 class="mb-3">Select Payment Method</h4>
+        <div class="payment-method">
+            <label class="d-block mb-2">
+                <input type="radio" name="payment_method" value="UPI" required>
+                UPI (Google Pay, PhonePe, Paytm)
+            </label>
+
+            <label class="d-block mb-2">
+                <input type="radio" name="payment_method" value="Card">
+                Credit / Debit Card
+            </label>
+
+            <label class="d-block mb-2">
+                <input type="radio" name="payment_method" value="COD">
+                Cash on Delivery
+            </label>
+        </div>
+
+        <!-- UPI FORM -->
+        <div id="upi-form" style="display:none; margin-top:20px;">
+            <label><strong>Enter UPI ID</strong></label>
+            <input type="text" name="upi_id"
+                   placeholder="example@upi"
+                   class="form-control"
+                   style="max-width:300px;">
+        </div>
+
+        <!-- CARD FORM -->
+        <div id="card-form" style="display:none; margin-top:20px;">
+            <label><strong>Card Number</strong></label>
+            <input type="text" name="card_number"
+                   class="form-control"
+                   maxlength="16"
+                   placeholder="1234 5678 9012 3456"
+                   style="max-width:300px;">
+
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <label><strong>Expiry Date</strong></label>
+                    <input type="text" name="expiry"
+                           class="form-control"
+                           placeholder="MM/YY"
+                           maxlength="5">
+                </div>
+                <div class="col-md-6">
+                    <label><strong>CVV</strong></label>
+                    <input type="password" name="cvv"
+                           class="form-control"
+                           maxlength="3">
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn-confirm">Confirm Payment</button>
+        </div>
+
+    </form>
+
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'assets/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+<!-- Show / Hide Payment Forms -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const upiForm = document.getElementById("upi-form");
+    const cardForm = document.getElementById("card-form");
+
+    const radios = document.getElementsByName("payment_method");
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", function() {
+
+            if (this.value === "UPI") {
+                upiForm.style.display = "block";
+                cardForm.style.display = "none";
+            }
+
+            else if (this.value === "Card") {
+                upiForm.style.display = "none";
+                cardForm.style.display = "block";
+            }
+
+            else {
+                upiForm.style.display = "none";
+                cardForm.style.display = "none";
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
+

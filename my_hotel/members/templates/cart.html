@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart - Taste.it</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons + CSS -->
+    <link rel="stylesheet" href="{% static 'assets/plugins/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+
+    <style>
+        /* Full-screen header background */
+        .hero-wrap {
+            background-image: url({% static 'assets/images/bg_1.jpg' %});
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top:0;
+            left:0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+        .hero-title {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+            font-size: 52px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Cart Card */
+        .cart-container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        }
+
+        .cart-img img {
+            width: 230px;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .btn-custom {
+            border-radius: 30px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        /* Back to Menu Button */
+        .btn-menu {
+            background: linear-gradient(45deg, #ff5722, #ff8a50);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s ease-in-out;
+            border: none;
+        }
+
+        .btn-menu:hover {
+            background: linear-gradient(45deg, #e64a19, #ff7043);
+            transform: scale(1.05);
+            color: white !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ▬▬▬▬▬ NAVBAR WITH BACK TO MENU BUTTON ▬▬▬▬▬ -->
+<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'user_home' %}">Taste.<span>it</span></a>
+
+        <a href="{% url 'menu' %}" class="btn btn-menu ml-auto d-none d-lg-block">
+            ← Back to Menu
+        </a>
+    </div>
+</nav>
+
+<!-- ▬▬▬▬▬ HERO HEADER ▬▬▬▬▬ -->
+<section class="hero-wrap">
+    <div class="hero-overlay"></div>
+    <h1 class="hero-title">Your Cart</h1>
+</section>
+
+<!-- ▬▬▬▬▬ CART CONTENT ▬▬▬▬▬ -->
+<div class="cart-container">
+
+    <div class="row">
+        <!-- Image -->
+        <div class="col-md-4 cart-img">
+            <img src="{% if item.image %}{{ item.image.url }}{% else %}{% static 'assets/images/default.jpg' %}{% endif %}" alt="{{ item.name }}">
+        </div>
+
+        <!-- Details -->
+        <div class="col-md-8">
+            <h2 class="mb-3">{{ item.name }}</h2>
+            <p><strong>Ingredients:</strong> {{ item.ingredients }}</p>
+            <p><strong>Price:</strong> ₹{{ item.price }}</p>
+            <p><strong>Quantity:</strong> {{ quantity }}</p>
+
+            <hr>
+
+            <h3 class="text-success">Total: ₹{{ total_price }}</h3>
+
+            <a href="{% url 'menu' %}" class="btn btn-secondary btn-custom mt-3">Continue Shopping</a>
+            <a href="{% url 'payment' %}?name={{ item.name }}&price={{ item.price }}&quantity={{ quantity }}&total={{ total_price }}&image={{ item.image.url }}"
+   class="btn btn-success mt-3">
+   Checkout
+</a>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'assets/js/jquery.min.js' %}"></script>
+<script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'assets/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+</html>

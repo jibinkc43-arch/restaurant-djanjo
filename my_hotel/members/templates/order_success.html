@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmation Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 40px;
+            z-index: 50;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 32px;
+            font-family: 'Dancing Script', cursive;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: #FF5722;
+            padding: 10px 30px;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: #e64a19;
+        }
+
+        /* BACKGROUND HERO */
+        .hero-wrap {
+            background-image: url({% static 'assets/images/bg_1.jpg' %});
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            padding-top: 140px;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.65);
+        }
+
+        /* CONFIRMATION BOX */
+        .confirm-box {
+            position: relative;
+            z-index: 2;
+            background: white;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+        }
+
+        .confirm-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .success-icon {
+            font-size: 70px;
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+
+        .btn-menu {
+            background: #FF5722;
+            padding: 12px 30px;
+            color: white;
+            font-size: 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .btn-menu:hover {
+            background: #e64a19;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">Taste.it</div>
+   
+</div>
+
+<section class="hero-wrap">
+    <div class="overlay"></div>
+
+    <div class="confirm-box">
+        <div class="success-icon">✔</div>
+
+        <h2 class="confirm-title">Payment Successful!</h2>
+
+        <p style="font-size: 18px; color: #444; line-height: 1.6;">
+            Your order has been placed successfully! 🎉<br><br>
+            Our team has started preparing your delicious meal with care and freshness.<br>
+            Your order will be delivered to you soon — sit back, relax, and get ready to enjoy! 🍽️<br><br>
+            Thank you for choosing Taste.it. We truly appreciate your trust and support!
+        </p>
+
+        <a href="{% url 'menu' %}" class="btn-menu">Back to Menu</a>
+    </div>
+</section>
+
+</body>
+</html>
